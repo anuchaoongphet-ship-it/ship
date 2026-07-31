@@ -1,0 +1,98 @@
+-- [[ Roblox UI Complete Set: Silent Aim, Infinite Speed & Auto Farm ]] --
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+
+-- Global Settings
+local Settings = {
+    SilentAim = false,
+    Highlight = false,
+    Tracers = false,
+    FOVEnabled = false,
+    FOVRadius = 100,
+    InfiniteSpeed = false,
+    CustomSpeed = 32,
+    AutoFarm = false -- << สถานะออโต้ฟาร์ม
+}
+
+-- Drawing FOV Circle
+local FOVCircle = Drawing.new("Circle")
+FOVCircle.Thickness = 1.5
+FOVCircle.Color = Color3.fromRGB(0, 255, 200)
+FOVCircle.Filled = false
+FOVCircle.Transparency = 1
+FOVCircle.Visible = false
+
+-- [[ 1. CREATE UI ]] --
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "XShotGUI"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+-- Main Frame
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 450, 0, 340) -- ขยายความสูงเพื่อรองรับปุ่ม Auto Farm
+MainFrame.Position = UDim2.new(0.5, -225, 0.5, -170)
+MainFrame.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+MainFrame.BorderColor3 = Color3.fromRGB(60, 60, 60)
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+-- Title
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+Title.BorderSizePixel = 0
+Title.Text = "  Dan FFA Silent Aim | XShot"
+Title.TextColor3 = Color3.fromRGB(220, 220, 220)
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Font = Enum.Font.Code
+Title.TextSize = 14
+Title.Parent = MainFrame
+
+-- Container Frame
+local Container = Instance.new("Frame")
+Container.Size = UDim2.new(1, -20, 1, -45)
+Container.Position = UDim2.new(0, 10, 0, 35)
+Container.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+Container.BorderColor3 = Color3.fromRGB(40, 40, 40)
+Container.Parent = MainFrame
+
+-- Section Title
+local SectionTitle = Instance.new("TextLabel")
+SectionTitle.Size = UDim2.new(1, -20, 0, 20)
+SectionTitle.Position = UDim2.new(0, 10, 0, 10)
+SectionTitle.BackgroundTransparency = 1
+SectionTitle.Text = "Main Functions"
+SectionTitle.TextColor3 = Color3.fromRGB(200, 200, 200)
+SectionTitle.TextXAlignment = Enum.TextXAlignment.Left
+SectionTitle.Font = Enum.Font.Code
+SectionTitle.TextSize = 14
+SectionTitle.Parent = Container
+
+-- Helper Function: Checkbox Builder
+local function CreateCheckbox(text, positionY, settingKey)
+    local CheckBoxFrame = Instance.new("Frame")
+    CheckBoxFrame.Size = UDim2.new(1, -20, 0, 20)
+    CheckBoxFrame.Position = UDim2.new(0, 10, 0, positionY)
+    CheckBoxFrame.BackgroundTransparency = 1
+    CheckBoxFrame.Parent = Container
+
+    local Box = Instance.new("TextButton")
+    Box.Size = UDim2.new(0, 14, 0, 14)
+    Box.Position = UDim2.new(0, 0, 0, 3)
+    Box.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    Box.BorderColor3 = Color3.fromRGB(80, 80, 80)
+    Box.Text = ""
+    Box.Parent = CheckBoxFrame
+
+    local Label = Instance.new("TextLabel")
+    Label.Size = UDim2.new(1, -25, 1, 0)
+    Label.Position = UDim2.new(0, 22, 0, 0)
+    Label.BackgroundTransparency = 1
+    Label.Text = text
+    Label.TextColor3 = Color3.fromRGB(200, 200, 200)
+    Label
